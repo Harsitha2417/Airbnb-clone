@@ -14,7 +14,11 @@ const listingSchema = new Schema ({
         ? "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800" 
         : v,
     },
-    price : Number,
+    price: {
+    type: Number,
+    required: true,
+    min: 0
+},
     location : String,
     country : String,
 });
