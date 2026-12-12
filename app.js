@@ -7,7 +7,7 @@ const methodOverride = require("method-override");
 const ejsMate = require("ejs-mate");
 const wrapAsync = require("./utils/wrapAsync.js");
 const ExpressError = require("./utils/ExpressError.js");
-const {listingSchema} = require("./schema.js");
+const {listingSchema,reviewSchema} = require("./schema.js");
 const Review = require("./models/review.js");
 
 const MONGO_URL = "mongodb://127.0.0.1:27017/wanderlust";
@@ -36,11 +36,24 @@ app.get("/",(req,res) => {
     // res.redirect("/listings");
 });
 
+//Server side Listing validation
 const validateListing = (req,res,next) =>{
     let {error} = listingSchema.validate(req.body);
     if(error){
         let errMsg = error.details.map((el) => el.message).join(",");
-        throw new ExpressError(400,error);
+        throw new ExpressError(400,errMsg);
+    }
+    else{
+        next();
+    }
+};
+
+//Server side Review validation
+const validateReview = (req,res,next) =>{
+    let {error} = reviewSchema.validate(req.body);
+    if(error){
+        let errMsg = error.details.map((el) => el.message).join(",");
+        throw new ExpressError(400,errMsg);
     }
     else{
         next();
@@ -149,7 +162,7 @@ app.delete("/listings/:id",
 
 //REVIEWS
 //Post Route
-app.post("/listings/:id/reviews", async (req,res) => {
+app.post("/listings/:id/reviews",validateReview,wrapAsync( async (req,res) => {
     let listing = await Listing.findById(req.params.id);
     let newReview = new Review(req.body.review);
 
@@ -161,7 +174,7 @@ app.post("/listings/:id/reviews", async (req,res) => {
     // console.log("New review saved");
     // res.send("New review saved");
     res.redirect(`/listings/${listing._id}`);
-});
+}));
 
 
 
