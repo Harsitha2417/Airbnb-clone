@@ -8,6 +8,7 @@ const ejsMate = require("ejs-mate");
 const wrapAsync = require("./utils/wrapAsync.js");
 const ExpressError = require("./utils/ExpressError.js");
 const {listingSchema} = require("./schema.js");
+const Review = require("./models/review.js");
 
 const MONGO_URL = "mongodb://127.0.0.1:27017/wanderlust";
 
@@ -26,7 +27,7 @@ app.set("views",path.join(__dirname,"views"));
 app.use(express.urlencoded({extended : true}));
 app.use(methodOverride("_method"));
 app.engine('ejs', ejsMate);
-app.use(express.json());
+//app.use(express.json());
 app.use(express.static(path.join(__dirname,"/public")));
 
 
@@ -146,6 +147,24 @@ app.delete("/listings/:id",
 //     res.send("Successful testing");
 // });
 
+//REVIEWS
+//Post Route
+app.post("/listings/:id/reviews", async (req,res) => {
+    let listing = await Listing.findById(req.params.id);
+    let newReview = new Review(req.body.review);
+
+    listing.reviews.push(newReview);
+
+    await newReview.save();
+    await listing.save();
+
+    // console.log("New review saved");
+    // res.send("New review saved");
+    res.redirect(`/listings/${listing._id}`);
+});
+
+
+
 //If the route is not matched with anything throw error
 app.all("/{*splat}",(req,res,next) => {
     next(new ExpressError(404,"Page not found"));
@@ -161,6 +180,7 @@ app.use((err,req,res,next)=>{
 // app.listen(8080, () =>{
 //     console.log("Server is listening to port 8080");
 // })
+
 const PORT = process.env.PORT || 8080;
 
 app.listen(PORT, () => {
