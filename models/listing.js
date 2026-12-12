@@ -21,6 +21,7 @@ const listingSchema = new Schema ({
 },
     location : String,
     country : String,
+    //Schema for reviews
     reviews : [
     {
         type : Schema.Types.ObjectId,
