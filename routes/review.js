@@ -31,7 +31,7 @@ router.post("/",validateReview,wrapAsync( async (req,res) => {
 
     await newReview.save();
     await listing.save();
-
+    req.flash("success","Review createdsuccessfully");
     // console.log("New review saved");
     // res.send("New review saved");
     res.redirect(`/listings/${listing._id}`);
@@ -44,7 +44,7 @@ router.delete("/:reviewId",
 
         await Listing.findByIdAndUpdate(id, { $pull : {reviews:reviewId}});
         await Review.findByIdAndDelete(reviewId);
-
+        req.flash("success","Review deleted successfully");
         res.redirect(`/listings/${id}`);
 })
 );
