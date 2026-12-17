@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router({ mergeParams : true });
 //mergeparams is used to take :id from app.js which is from 
-//listings/:id/reviews 
+//listings/:id/reviews which is basically reviews id 
 const wrapAsync = require("../utils/wrapAsync.js");
 const ExpressError = require("../utils/ExpressError.js");
 const {reviewSchema} = require("../schema.js");
