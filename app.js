@@ -70,14 +70,14 @@ app.use((req,res,next) => {
     next();
 });//Middleware
 
-app.get("/demouser",async(req,res) => {
-    let fakeUser =new User({
-        email : "student@gmail.com",
-        username : "Harsi",
-    })
-    let registeredUser = await User.register(fakeUser,"helloworld");
-    res.send(registeredUser);
-});
+// app.get("/demouser",async(req,res) => {
+//     let fakeUser =new User({
+//         email : "student@gmail.com",
+//         username : "Harsi",
+//     })
+//     let registeredUser = await User.register(fakeUser,"helloworld");
+//     res.send(registeredUser);
+// });
 
 app.use("/listings" , listingRouter);
 app.use("/listings/:id/reviews",reviewRouter);
