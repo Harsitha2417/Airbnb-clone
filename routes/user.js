@@ -37,4 +37,14 @@ router.post("/login",
         res.redirect("/listings");
 });
 
+router.get("/logout",(req,res) => {
+    req.logout((err) => {
+        if(err) {
+            return next(err);
+        }
+        req.flash("success","You are logged out now");
+        res.redirect("/listings");
+    })
+})
+
 module.exports = router;
