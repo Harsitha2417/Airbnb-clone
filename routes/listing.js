@@ -4,6 +4,7 @@ const wrapAsync = require("../utils/wrapAsync.js");
 const ExpressError = require("../utils/ExpressError.js");
 const {listingSchema} = require("../schema.js");
 const Listing = require("../models/listing.js");
+const {isLoggedIn} = require("../middleware.js");
 
 //Server side Listing validation
 const validateListing = (req,res,next) =>{
@@ -26,7 +27,8 @@ router.get("/",
 );
 
 //New Route
-router.get("/new", (req,res) => {
+router.get("/new",isLoggedIn, (req,res) => {
+    // console.log(req.user);
     res.render("listings/new.ejs");
 });
 //This is placed before show route because app.js is thinking new is a id 
@@ -46,7 +48,7 @@ router.get("/:id",
 );
 
 //Create Route
-router.post("/",
+router.post("/",isLoggedIn,
     validateListing,
     wrapAsync(async(req,res,next)=>{
     // let {title,description,image,price,country,location} =req.body;
@@ -73,7 +75,7 @@ router.post("/",
 );
 
 //Edit
-router.get("/:id/edit" , 
+router.get("/:id/edit" , isLoggedIn,
     wrapAsync(async (req,res) => {
    let {id} =req.params;
    const listing = await Listing.findById(id);
@@ -86,7 +88,7 @@ router.get("/:id/edit" ,
 );
 
 //Update Route
-router.put("/:id",
+router.put("/:id",isLoggedIn,
     validateListing, 
     wrapAsync(async (req,res) => {
         //If the listing data is empty 
@@ -102,7 +104,7 @@ router.put("/:id",
 );
 
 //Delete Route
-router.delete("/:id",
+router.delete("/:id",isLoggedIn,
     wrapAsync(async (req,res) => {
     let {id} = req.params;
     let deletedListing = await Listing.findByIdAndDelete(id);
