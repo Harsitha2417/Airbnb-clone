@@ -24,11 +24,15 @@ const listingSchema = new Schema ({
     country : String,
     //Schema for reviews
     reviews : [
-    {
+      {
         type : Schema.Types.ObjectId,
         ref:"Review",
-    }
-]
+      },  
+    ],
+    owner: {
+        type :Schema.Types.ObjectId,
+        ref : "User",
+    },
 });
 
 //Mongoose middleware for deleting 
